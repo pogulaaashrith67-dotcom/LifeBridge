@@ -14,31 +14,52 @@ import searchRoutes from './routes/searchRoutes';
 
 const app = express();
 
+// Trust reverse proxy headers (Render, Heroku, Nginx) for accurate protocol detection and secure cookies
+app.set('trust proxy', 1);
+
 // Security HTTP headers
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
-    contentSecurityPolicy: false // Disabled for API or allow client to control
+    contentSecurityPolicy: false // Handled by frontend client
   })
 );
 
-// Cross-Origin Resource Sharing
-const allowedOrigins = [
-  CLIENT_URL,
+// Allowed origins for local development
+const devOrigins = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
-  'http://localhost:3000'
+  'http://localhost:3000',
+  'http://localhost:5001'
 ];
+
+// Parse CLIENT_URL (supports single origin or comma-separated origins, stripping trailing slashes)
+const configuredClientOrigins = CLIENT_URL
+  ? CLIENT_URL.split(',').map((u) => u.trim().replace(/\/+$/, '')).filter(Boolean)
+  : [];
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps, curl, or Postman)
+      // Allow requests with no origin (e.g. mobile apps, curl, Postman, health check monitoring)
       if (!origin) return callback(null, true);
-      if (allowedOrigins.indexOf(origin) !== -1 || NODE_ENV === 'development' || origin.endsWith('.onrender.com')) {
+
+      const normalizedOrigin = origin.trim().replace(/\/+$/, '');
+
+      if (NODE_ENV === 'production') {
+        // In production, allow exact frontend origin(s) configured via CLIENT_URL
+        if (configuredClientOrigins.includes(normalizedOrigin)) {
+          return callback(null, true);
+        }
+        return callback(null, false);
+      }
+
+      // In development / testing, allow configured CLIENT_URL or common localhost dev origins
+      if (configuredClientOrigins.includes(normalizedOrigin) || devOrigins.includes(normalizedOrigin)) {
         return callback(null, true);
       }
-      return callback(null, true); // Permissive in dev/staging preview
+
+      return callback(null, true);
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],

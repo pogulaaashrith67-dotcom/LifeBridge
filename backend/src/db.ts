@@ -15,11 +15,23 @@ export async function connectDB(): Promise<void> {
       dbSource = 'MongoDB Atlas / External Database';
       console.log('Successfully connected to MongoDB Atlas / External Database');
       return;
-    } catch (err) {
-      console.error('Failed to connect to MONGODB_URI:', err);
+    } catch (err: any) {
+      console.error('Failed to connect to MONGODB_URI:', err?.message || err);
+      if (NODE_ENV === 'production') {
+        throw new Error(
+          `[Database Error] Failed to connect to MongoDB Atlas in production: ${err?.message || err}. ` +
+          `Please check your MONGODB_URI connection string and ensure Network Access in MongoDB Atlas permits 0.0.0.0/0.`
+        );
+      }
       console.log('Falling back to local in-memory database for seamless local development...');
     }
   } else {
+    if (NODE_ENV === 'production') {
+      throw new Error(
+        '[Database Error] MONGODB_URI environment variable is required in production mode. ' +
+        'Please configure your MongoDB Atlas connection string in the Render Dashboard Environment settings.'
+      );
+    }
     console.log('No MONGODB_URI provided in environment. Initializing local MongoDB storage...');
   }
 

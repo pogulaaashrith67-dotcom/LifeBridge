@@ -1,7 +1,23 @@
 import axios from 'axios';
 
+/**
+ * Resolves the base URL for API requests.
+ * - When VITE_API_URL is unset/empty: defaults to '/api' (handled by Vite dev proxy in development).
+ * - When VITE_API_URL is provided (e.g. 'https://lifebridge-backend.onrender.com'):
+ *   ensures the URL properly points to the '/api' prefix without duplicate slashes.
+ */
+const getApiBaseUrl = (): string => {
+  const envUrl = import.meta.env.VITE_API_URL;
+  if (!envUrl || typeof envUrl !== 'string' || envUrl.trim() === '') {
+    return '/api';
+  }
+
+  const clean = envUrl.trim().replace(/\/+$/, '');
+  return clean.endsWith('/api') ? clean : `${clean}/api`;
+};
+
 export const api = axios.create({
-  baseURL: '/api',
+  baseURL: getApiBaseUrl(),
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json'

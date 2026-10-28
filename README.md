@@ -304,36 +304,41 @@ Expected output:
 
 ## 10. Render Deployment Guide
 
-Deploying LifeBridge to [Render](https://render.com) involves two separate services:
+Deploying LifeBridge to [Render](https://render.com) involves two services from the same repository:
 
 ### A. Backend Service (Render Web Service)
-1. In Render Dashboard, click **New > Web Service**.
-2. Connect your Git repository.
-3. Configure the service:
+1. In the Render Dashboard, click **New + > Web Service**.
+2. Connect your Git repository (`pogulaaashrith67-dotcom/LifeBridge`).
+3. Configure the service parameters:
+   - **Name**: `lifebridge-backend` (or your choice)
    - **Root Directory**: `backend`
    - **Environment**: `Node`
    - **Build Command**: `npm install && npm run build`
    - **Start Command**: `npm start`
-4. Add **Environment Variables**:
-   - `PORT`: `5000` (or leave default, Render sets this automatically)
-   - `MONGODB_URI`: `<Your MongoDB Atlas Connection String>`
-   - `CLIENT_URL`: `https://<your-frontend-service-name>.onrender.com`
-   - `JWT_SECRET`: `<A long secure random secret>`
+4. Add **Environment Variables** (under *Environment* tab):
    - `NODE_ENV`: `production`
+   - `PORT`: `5001` (Render provides this automatically; if custom, set 5001)
+   - `MONGODB_URI`: `<Your MongoDB Atlas Connection String>` *(ensure Atlas Network Access allows `0.0.0.0/0`)*
+   - `CLIENT_URL`: `https://<your-frontend-static-site>.onrender.com` *(exact frontend URL without trailing slash)*
+   - `JWT_SECRET`: `<A secure random string of at least 16 characters, e.g. generated with 'openssl rand -hex 32'>`
 
 ### B. Frontend Service (Render Static Site)
-1. Click **New > Static Site**.
-2. Connect your Git repository.
-3. Configure the static site:
+1. In the Render Dashboard, click **New + > Static Site**.
+2. Connect your Git repository (`pogulaaashrith67-dotcom/LifeBridge`).
+3. Configure the static site parameters:
+   - **Name**: `lifebridge-frontend` (or your choice)
    - **Root Directory**: `frontend`
    - **Build Command**: `npm install && npm run build`
    - **Publish Directory**: `dist`
-4. **Rewrite Rule (Single Page App Fallback)**:
-   - Under **Redirects/Rewrites**, add a rewrite:
+4. Add **Environment Variables** (under *Environment* tab):
+   - `VITE_API_URL`: `https://<your-backend-web-service>.onrender.com`
+     *(The frontend will automatically route requests to `https://<your-backend-web-service>.onrender.com/api`)*
+5. Configure **Client-Side Routing (SPA Refresh Support)**:
+   - Under **Redirects/Rewrites**, click **Add Rule**:
+     - **Type**: `Rewrite`
      - **Source**: `/*`
      - **Destination**: `/index.html`
-     - **Action**: `Rewrite`
-5. In production, configure the frontend `baseURL` in `frontend/src/api/client.ts` or set Vite proxy/environment variables to point directly to your deployed backend Web Service URL.
+   - *(Note: A fallback `public/_redirects` file is also included in the repository).*
 
 ---
 
