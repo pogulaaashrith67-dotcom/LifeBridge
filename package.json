@@ -1,0 +1,15 @@
+{
+  "name": "lifebridge",
+  "version": "1.0.0",
+  "description": "LifeBridge — One Platform. Three Solutions. Real Impact.",
+  "scripts": {
+    "build": "cd backend && npm run build && cd ../frontend && npm run build",
+    "test": "node backend/test-suite.js",
+    "start:backend": "cd backend && npm start",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev"
+  },
+  "keywords": ["lifebridge", "design-thinking", "student-support", "legal-guidance", "civic-reporter"],
+  "author": "LifeBridge Team",
+  "license": "ISC"
+}
