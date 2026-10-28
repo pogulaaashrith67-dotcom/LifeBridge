@@ -109,7 +109,6 @@ PROJECT/
 │   │   │   └── UniversalProblemSelector.tsx # Rule-based problem navigator
 │   │   ├── pages/
 │   │   │   ├── Home.tsx           # Homepage with hero, category cards, & how it works
-│   │   │   ├── About.tsx          # Design Thinking Lab methodology & target users
 │   │   │   ├── Login.tsx          # User login
 │   │   │   ├── Register.tsx       # User registration
 │   │   │   ├── ForgotPassword.tsx # Password recovery guidelines

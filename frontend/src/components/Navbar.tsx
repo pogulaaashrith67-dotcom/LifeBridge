@@ -10,8 +10,7 @@ import {
   GraduationCap,
   Scale,
   AlertTriangle,
-  BookOpen,
-  Info
+  BookOpen
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { GlobalSearchModal } from './GlobalSearchModal';
@@ -80,13 +79,6 @@ export const Navbar: React.FC = () => {
               >
                 <BookOpen className="w-4 h-4 text-teal-600" />
                 Resources
-              </Link>
-              <Link
-                to="/about"
-                className="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-100 transition-colors flex items-center gap-1.5"
-              >
-                <Info className="w-4 h-4 text-teal-600" />
-                About
               </Link>
             </nav>
 
@@ -196,14 +188,6 @@ export const Navbar: React.FC = () => {
             >
               <BookOpen className="w-5 h-5 text-teal-600" />
               Resources & Helplines
-            </Link>
-            <Link
-              to="/about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-slate-100"
-            >
-              <Info className="w-5 h-5 text-teal-600" />
-              About LifeBridge
             </Link>
 
             <div className="pt-3 border-t border-slate-100 space-y-2">

@@ -56,7 +56,6 @@
 - **Homepage Universal Problem Navigator**: Prominent *"What problem are you facing today?"* widget with rule-based routing to exact destination modules.
 - **Global Search Modal**: Header search bar searching across scholarships, internships, legal topics, and civic reports.
 - **Resources Directory (`/resources`)**: Official government and educational helplines.
-- **About Page (`/about`)**: University Design Thinking Lab methodology covering the 5 stages (*Empathize, Define, Ideate, Prototype, Test*), target personas, and scope.
 - **Privacy Policy (`/privacy`)** & **Terms of Use (`/terms`)**: Data governance and statutory disclaimers.
 
 ---
