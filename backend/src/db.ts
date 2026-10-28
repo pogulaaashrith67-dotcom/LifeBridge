@@ -36,6 +36,7 @@ export async function connectDB(): Promise<void> {
   }
 
   try {
+    // @ts-ignore - optional development-only in-memory server
     const { MongoMemoryServer } = await import('mongodb-memory-server');
     const mongod = await MongoMemoryServer.create();
     const uri = mongod.getUri();

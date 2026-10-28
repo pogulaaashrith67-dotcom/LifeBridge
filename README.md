@@ -313,7 +313,7 @@ Deploying LifeBridge to [Render](https://render.com) involves two services from 
    - **Name**: `lifebridge-backend` (or your choice)
    - **Root Directory**: `backend`
    - **Environment**: `Node`
-   - **Build Command**: `npm install && npm run build`
+   - **Build Command**: `npm install --include=dev && npm run build`
    - **Start Command**: `npm start`
 4. Add **Environment Variables** (under *Environment* tab):
    - `NODE_ENV`: `production`
