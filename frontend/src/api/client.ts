@@ -24,8 +24,11 @@ export const api = axios.create({
   }
 });
 
-// Interceptor to inject bearer token if stored in sessionStorage for fallback
+// Interceptor to inject bearer token and prevent duplicate /api in path
 api.interceptors.request.use((config) => {
+  if (config.url && config.url.startsWith('/api/')) {
+    config.url = config.url.replace(/^\/api/, '');
+  }
   const token = sessionStorage.getItem('lb_auth_token');
   if (token && config.headers) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -33,11 +36,17 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Interceptor to handle global errors
+// Interceptor to handle global errors with informative messaging
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    // Return structured error message if provided by backend
+    if (!error.response && (error.message === 'Network Error' || error.code === 'ERR_NETWORK')) {
+      return Promise.reject(
+        new Error(
+          'Unable to reach the LifeBridge API server. The backend may be waking up from idle sleep on Render (free tier takes ~30-50s on initial wake-up). Please wait a few seconds and try again.'
+        )
+      );
+    }
     const message = error.response?.data?.message || error.message || 'An unexpected error occurred.';
     return Promise.reject(new Error(message));
   }
