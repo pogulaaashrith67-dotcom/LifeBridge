@@ -164,11 +164,12 @@ export const SAMPLE_PUBLIC_REPORTS = [
     referenceNumber: 'LB-2026-POTH01',
     category: 'Pothole or Damaged Road',
     title: 'Deep crater pothole near 5th Cross Junction',
-    description: 'A deep crater has formed after recent monsoon rains causing severe traffic congestion and hazards for two-wheelers. Multiple minor skids observed.',
+    description: 'A deep crater has formed after recent monsoon rains causing severe traffic congestion and hazards for two-wheelers. Multiple minor skids observed during peak evening hours.',
     area: 'Indiranagar 100ft Road',
     cityDistrict: 'Bengaluru East',
     coordinates: { lat: 12.9716, lng: 77.5946 },
     dateObserved: new Date('2026-10-15'),
+    imageUrl: 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80',
     status: 'In Progress',
     statusHistory: [
       { status: 'Received by LifeBridge', timestamp: new Date('2026-10-15T09:30:00Z'), notes: 'Public demo issue recorded in database.' },
@@ -186,6 +187,7 @@ export const SAMPLE_PUBLIC_REPORTS = [
     cityDistrict: 'Noida',
     coordinates: { lat: 28.5355, lng: 77.3910 },
     dateObserved: new Date('2026-10-20'),
+    imageUrl: 'https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=800&q=80',
     status: 'Under Review',
     statusHistory: [
       { status: 'Received by LifeBridge', timestamp: new Date('2026-10-20T19:45:00Z'), notes: 'Report submitted via public portal.' },
@@ -202,9 +204,63 @@ export const SAMPLE_PUBLIC_REPORTS = [
     cityDistrict: 'Pune Central',
     coordinates: { lat: 18.5204, lng: 73.8567 },
     dateObserved: new Date('2026-10-22'),
+    imageUrl: 'https://images.unsplash.com/photo-1605600659873-d808a13e4d2a?auto=format&fit=crop&w=800&q=80',
     status: 'Received by LifeBridge',
     statusHistory: [
       { status: 'Received by LifeBridge', timestamp: new Date('2026-10-22T08:15:00Z'), notes: 'Incident logged with attached sample photograph reference.' }
+    ],
+    visibilitySetting: 'public'
+  },
+  {
+    referenceNumber: 'LB-2026-WATR04',
+    category: 'Water Leakage',
+    title: 'Main pipeline burst causing waterlogging on Ring Road',
+    description: 'Treated drinking water pipe leakage overflowing onto the arterial street for the past 48 hours, eroding the asphalt surface and disrupting bus traffic.',
+    area: 'Ring Road Sector 12',
+    cityDistrict: 'Hyderabad West',
+    coordinates: { lat: 17.4483, lng: 78.3915 },
+    dateObserved: new Date('2026-10-25'),
+    imageUrl: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=800&q=80',
+    status: 'Resolved',
+    statusHistory: [
+      { status: 'Received by LifeBridge', timestamp: new Date('2026-10-25T07:10:00Z'), notes: 'Emergency water pressure anomaly flagged.' },
+      { status: 'Under Review', timestamp: new Date('2026-10-25T08:30:00Z'), notes: 'Field valve inspection scheduled by water board.' },
+      { status: 'In Progress', timestamp: new Date('2026-10-25T13:00:00Z'), notes: 'Excavation team replaced cracked feeder joint.' },
+      { status: 'Resolved', timestamp: new Date('2026-10-26T17:00:00Z'), notes: 'Pipeline pressure normalized and road surface dried.' }
+    ],
+    visibilitySetting: 'public'
+  },
+  {
+    referenceNumber: 'LB-2026-FOOT05',
+    category: 'Damaged Footpath',
+    title: 'Broken walkway pavers and open cable trench near Metro Exit',
+    description: 'Pedestrian pavement slabs are severely fractured and open electrical wiring conduits are exposed, creating a high trip hazard for seniors and school children.',
+    area: 'Station Plaza Boulevard',
+    cityDistrict: 'Delhi North',
+    coordinates: { lat: 28.7041, lng: 77.1025 },
+    dateObserved: new Date('2026-10-27'),
+    imageUrl: 'https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=800&q=80',
+    status: 'In Progress',
+    statusHistory: [
+      { status: 'Received by LifeBridge', timestamp: new Date('2026-10-27T11:20:00Z'), notes: 'Walkway grievance received.' },
+      { status: 'Under Review', timestamp: new Date('2026-10-28T09:40:00Z'), notes: 'Public works department notified of exposed trench.' },
+      { status: 'In Progress', timestamp: new Date('2026-10-29T14:15:00Z'), notes: 'Conduit covered with temporary protective grating.' }
+    ],
+    visibilitySetting: 'public'
+  },
+  {
+    referenceNumber: 'LB-2026-SEWG06',
+    category: 'Drainage or Sewage Problem',
+    title: 'Overflowing storm drain causing stagnant water near Community Clinic',
+    description: 'Blocked municipal culvert is causing dark stagnant water to accumulate across the entrance of the primary healthcare center. Mosquito breeding risk reported by local residents.',
+    area: 'Ward 8 Health Center Road',
+    cityDistrict: 'Chennai South',
+    coordinates: { lat: 13.0827, lng: 80.2707 },
+    dateObserved: new Date('2026-10-28'),
+    status: 'Under Review',
+    statusHistory: [
+      { status: 'Received by LifeBridge', timestamp: new Date('2026-10-28T16:00:00Z'), notes: 'Civic health alert logged.' },
+      { status: 'Under Review', timestamp: new Date('2026-10-29T10:00:00Z'), notes: 'Desilting machine requested for culvert clearance.' }
     ],
     visibilitySetting: 'public'
   }

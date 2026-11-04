@@ -12,14 +12,14 @@ function generateReferenceNumber(): string {
   return `LB-2026-${randomPart}`;
 }
 
-// Seed demo public reports if none exist
+// Seed demo public reports if none exist or if any sample report is missing
 export async function seedPublicReportsIfEmpty() {
   try {
-    const count = await PublicReport.countDocuments();
-    if (count === 0) {
-      console.log('Seeding initial demonstration public reports...');
-      await PublicReport.insertMany(SAMPLE_PUBLIC_REPORTS);
-      console.log('Sample public reports seeded.');
+    for (const sample of SAMPLE_PUBLIC_REPORTS) {
+      const exists = await PublicReport.findOne({ referenceNumber: sample.referenceNumber });
+      if (!exists) {
+        await PublicReport.create(sample);
+      }
     }
   } catch (e) {
     console.warn('Could not auto-seed reports:', e);
@@ -174,7 +174,7 @@ export async function getPublicReports(req: Request, res: Response) {
 
     // Strictly exclude contactPhone, contactEmail, and user ID to protect private citizen identity
     const reports = await PublicReport.find(filter)
-      .select('referenceNumber category title description area cityDistrict dateObserved status statusHistory createdAt imageUrl')
+      .select('referenceNumber category title description area cityDistrict coordinates dateObserved status statusHistory createdAt imageUrl')
       .sort({ createdAt: -1 });
 
     return res.json({
